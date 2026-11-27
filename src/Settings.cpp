@@ -249,6 +249,16 @@ void Settings::LoadINI() {
     // Overhaul ability gates - grouped by overhaul: [Section]=mod, key=<ability>_Mode
     Embrace.Load(ini, "Sacrosanct", "Embrace_Mode");
 
+    // Strings
+    Strings.Feed = ini.GetValue("Strings", "Feed", Strings.Feed.c_str());
+    Strings.FeedHoldToKill = ini.GetValue("Strings", "FeedHoldToKill", Strings.FeedHoldToKill.c_str());
+    Strings.KillFeed = ini.GetValue("Strings", "KillFeed", Strings.KillFeed.c_str());
+    Strings.StopFeed = ini.GetValue("Strings", "StopFeed", Strings.StopFeed.c_str());
+    Strings.Devour = ini.GetValue("Strings", "Devour", Strings.Devour.c_str());
+    Strings.DrainCorpse = ini.GetValue("Strings", "DrainCorpse", Strings.DrainCorpse.c_str());
+    Strings.Embrace = ini.GetValue("Strings", "Embrace", Strings.Embrace.c_str());
+    Strings.WitnessedMessage = ini.GetValue("Strings", "WitnessedMessage", Strings.WitnessedMessage.c_str());
+
     SKSE::log::info("Settings loaded:");
     SKSE::log::info("  [General] EnableMod={}, LogLevel={}, Werewolf={}, VL={}, ForceVampire={}, CheckHunger={} (min={}), ForceFeedType={}, DebugAnimationCycle={}, AnimationTimeout={}, PeriodicCheckInterval={}, PromptDelaySeconds={}",
         General.EnableMod, General.LogLevel, General.EnableWerewolf, General.EnableVampireLord, General.ForceVampire,
@@ -566,6 +576,24 @@ void Settings::SaveINI() {
     // Overhaul ability gates - grouped by overhaul: [Section]=mod, key=<ability>_Mode
     Embrace.Save(ini, "Sacrosanct", "Embrace_Mode",
         "; Embrace (Foster Childe perk): turn a live NPC into a vampire thrall - gates the Embrace prompt only");
+
+     // Strings
+    ini.SetValue("Strings", "Feed", Strings.Feed.c_str(),
+        "; Prompt text for standard feeding");
+    ini.SetValue("Strings", "FeedHoldToKill", Strings.FeedHoldToKill.c_str(),
+        "; Prompt text for lethal hold-to-kill feeding");
+    ini.SetValue("Strings", "KillFeed", Strings.KillFeed.c_str(),
+        "; Prompt text for combat lethal feeding");
+    ini.SetValue("Strings", "StopFeed", Strings.StopFeed.c_str(),
+        "; Prompt text to interrupt an active composite feed");
+    ini.SetValue("Strings", "Devour", Strings.Devour.c_str(),
+        "; Prompt text for werewolf corpse feeding");
+    ini.SetValue("Strings", "DrainCorpse", Strings.DrainCorpse.c_str(),
+        "; Prompt text for vampire corpse feeding");
+    ini.SetValue("Strings", "Embrace", Strings.Embrace.c_str(),
+        "; Prompt text for Sacrosanct Embrace ability");
+    ini.SetValue("Strings", "WitnessedMessage", Strings.WitnessedMessage.c_str(),
+        "; HUD notification when spotted by a witness ({} is replaced by the witness's name)");
 
     SI_Error rc = ini.SaveFile(INI_PATH);
     if (rc < 0) {

@@ -105,7 +105,7 @@ void FeedPromptSink::RegisterCorePromptCallback() {
                 // victim gets offered "Feed" mid-drain.
                 if (CompositePairedAnimation::IsInterruptible()) {
                     prompts.push_back({
-                        .text = "Stop Feed",
+                        .text = Settings::GetSingleton()->Strings.StopFeed,
                         .type = SkyPromptAPI::PromptType::kSinglePress,
                         .color = 0xFFCCCCFFu,
                         .priority = 1000,
@@ -130,7 +130,7 @@ void FeedPromptSink::RegisterCorePromptCallback() {
             if (isWerewolf) {
                 // Werewolf - devour corpse
                 prompts.push_back({
-                    .text = "Devour",
+                    .text = settings->Strings.Devour,
                     .type = SkyPromptAPI::PromptType::kSinglePress,
                     .color = 0xFF8844FF,  // Orange-red for savage feeding
                     .priority = 1000,
@@ -139,7 +139,7 @@ void FeedPromptSink::RegisterCorePromptCallback() {
             } else {
                 // Vampire - drain corpse
                 prompts.push_back({
-                    .text = "Drain Corpse",
+                    .text = settings->Strings.DrainCorpse,
                     .type = SkyPromptAPI::PromptType::kSinglePress,
                     .color = 0xFFFFFFFF,
                     .priority = 1000,
@@ -150,7 +150,7 @@ void FeedPromptSink::RegisterCorePromptCallback() {
         else if (playerInCombat || targetInCombat) {
             // Combat - red color, auto-lethal
             prompts.push_back({
-                .text = "Kill Feed",
+                .text = settings->Strings.KillFeed,
                 .type = SkyPromptAPI::PromptType::kSinglePress,
                 .color = 0xFF5555FF,  // Red
                 .priority = 1000,
@@ -166,7 +166,7 @@ void FeedPromptSink::RegisterCorePromptCallback() {
             // choice here - just "Feed". The composite owns the kill inline, which is reliable on
             // a bedded victim (a killmove is not).
             prompts.push_back({
-                .text = "Feed",
+                .text = settings->Strings.Feed,
                 .type = SkyPromptAPI::PromptType::kSinglePress,
                 .color = 0xFFFFFFFF,
                 .priority = 1000,
@@ -195,7 +195,7 @@ void FeedPromptSink::RegisterCorePromptCallback() {
 
             if (canLethal) {
                 prompts.push_back({
-                    .text = "Feed (Hold to Kill)",
+                    .text = settings->Strings.FeedHoldToKill,
                     .type = SkyPromptAPI::PromptType::kHold,
                     .holdDuration = settings->NonCombat.LethalHoldDuration,
                     .color = 0xFF5555FF,  // Red warning
@@ -207,7 +207,7 @@ void FeedPromptSink::RegisterCorePromptCallback() {
                 });
             } else {
                 prompts.push_back({
-                    .text = "Feed",
+                    .text = settings->Strings.Feed,
                     .type = SkyPromptAPI::PromptType::kSinglePress,
                     .color = 0xFFFFFFFF,
                     .priority = 1000,

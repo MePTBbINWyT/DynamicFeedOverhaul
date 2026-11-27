@@ -1312,7 +1312,7 @@ namespace SacrosanctIntegration {
 
             // Add Embrace prompt (secondary button, lower priority than Feed)
             prompts.push_back({
-                .text = "Embrace",
+                .text = Settings::GetSingleton()->Strings.Embrace,
                 .type = SkyPromptAPI::PromptType::kSinglePress,
                 .color = 0xFF00FFFF,  // Purple/magenta
                 .priority = 500,       // Lower than Feed (1000)

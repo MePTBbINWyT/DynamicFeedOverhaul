@@ -427,7 +427,7 @@ namespace WitnessDetection {
         SKSE::log::info("[WitnessDetection] Player bounty in {} is now {}", crimeFaction->GetName(), totalBounty);
 
         // Notify the player only when the feed actually became a crime.
-        auto message = fmt::format("You've been seen by {}!", witness->GetName());
+        auto message = fmt::format(fmt::runtime(Settings::GetSingleton()->Strings.WitnessedMessage), witness->GetName());
         RE::SendHUDMessage::ShowHUDMessage(message.c_str());
     }
 
